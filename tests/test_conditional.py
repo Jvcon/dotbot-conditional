@@ -241,3 +241,20 @@ class TestConditionalLink:
         }
         result = plugin.handle('clink', data)
         assert result is True
+
+
+class TestCheckDistro:
+    def test_missing_distro_fails_closed(self, monkeypatch):
+        import dotbot_conditional as mod
+        monkeypatch.setattr(mod, '_distro', None)
+        m = mod.ConditionalMixin()
+        m._log = MagicMock()
+        assert m._check_distro('arch') is False
+        m._log.error.assert_called()
+
+
+class TestDryRunSupport:
+    def test_if_and_clink_declare_dry_run(self):
+        from dotbot_conditional import ConditionalLink, IfBlock
+        assert IfBlock.supports_dry_run is True
+        assert ConditionalLink.supports_dry_run is True

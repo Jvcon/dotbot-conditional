@@ -59,8 +59,10 @@ class ConditionalMixin:
     def _check_distro(self, value: str) -> bool:
         """Match distro id. Supports anylinux, anybsd, ! prefix."""
         if _distro is None:
-            self._log.warning('distro package not installed; skipping distro condition')
-            return True
+            self._log.error(
+                'distro package not installed; cannot evaluate distro condition'
+            )
+            return False
         negated, val = self._negate(value)
         did = _distro.id()
         if val == 'anylinux':
@@ -146,6 +148,8 @@ class IfBlock(dotbot.Plugin, ConditionalMixin):
                   - command: echo "not macOS, skipping Brewfile"
     """
 
+    supports_dry_run = True
+
     def can_handle(self, directive: str) -> bool:
         return directive == 'if'
 
@@ -182,6 +186,8 @@ class ConditionalLink(dotbot.Plugin, ConditionalMixin):
               glob: true
               platform: win32
     """
+
+    supports_dry_run = True
 
     def can_handle(self, directive: str) -> bool:
         return directive == 'clink'

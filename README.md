@@ -18,7 +18,13 @@ Unified conditional plugin for [dotbot](https://github.com/anishathalye/dotbot).
 | `hostname` | string or list | short hostname; list = OR |
 | `env` | `VAR` / `VAR=value` | env var presence or value match |
 
-All string values support `!` prefix for negation.
+All string values support `!` prefix for negation. If the `distro` package is not
+installed, `distro` conditions fail closed (no match) instead of silently matching.
+
+## Dry run
+
+`if` and `clink` declare `supports_dry_run`, so dotbot's `--dry-run` still
+evaluates conditions and previews nested links without creating them.
 
 ## Installation
 
